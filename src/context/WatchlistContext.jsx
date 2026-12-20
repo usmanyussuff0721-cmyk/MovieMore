@@ -15,19 +15,27 @@ const snapshot = (m) => ({
 });
 
 export function WatchlistProvider({ children }) {
-  const [items, setItems] = useLocalStorage("reelhouse-watchlist", []);
+  const [items, setItems] = useLocalStorage("moviemore-watchlist", []);
 
   const toggle = useCallback(
     (movie) =>
       setItems((prev) =>
-        prev.some((i) => i.id === movie.id) ? prev.filter((i) => i.id !== movie.id) : [snapshot(movie), ...prev]
+        prev.some((i) => i.id === movie.id)
+          ? prev.filter((i) => i.id !== movie.id)
+          : [snapshot(movie), ...prev],
       ),
-    [setItems]
+    [setItems],
   );
-  const remove = useCallback((id) => setItems((prev) => prev.filter((i) => i.id !== id)), [setItems]);
+  const remove = useCallback(
+    (id) => setItems((prev) => prev.filter((i) => i.id !== id)),
+    [setItems],
+  );
   const toggleWatched = useCallback(
-    (id) => setItems((prev) => prev.map((i) => (i.id === id ? { ...i, watched: !i.watched } : i))),
-    [setItems]
+    (id) =>
+      setItems((prev) =>
+        prev.map((i) => (i.id === id ? { ...i, watched: !i.watched } : i)),
+      ),
+    [setItems],
   );
 
   const value = useMemo(() => {
@@ -42,11 +50,16 @@ export function WatchlistProvider({ children }) {
     };
   }, [items, toggle, remove, toggleWatched]);
 
-  return <WatchlistContext.Provider value={value}>{children}</WatchlistContext.Provider>;
+  return (
+    <WatchlistContext.Provider value={value}>
+      {children}
+    </WatchlistContext.Provider>
+  );
 }
 
 export function useWatchlist() {
   const ctx = useContext(WatchlistContext);
-  if (!ctx) throw new Error("useWatchlist must be used inside <WatchlistProvider>");
+  if (!ctx)
+    throw new Error("useWatchlist must be used inside <WatchlistProvider>");
   return ctx;
 }

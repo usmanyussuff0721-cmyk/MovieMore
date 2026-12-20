@@ -1,4 +1,4 @@
-# Reelhouse
+# MovieMore
 
 Movie discovery app: browse trending titles, search and filter, view details, and keep a watchlist.
 React 18 · Vite · React Router · TanStack Query · Context API · Tailwind CSS v4 · plain JavaScript.
@@ -13,15 +13,15 @@ npm run dev
 
 ## How the code is organised
 
-| Concern | Where | Why |
-|---|---|---|
-| Server state (movies, genres) | `hooks/useMovies.js` + TanStack Query | caching, dedup, cancellation, pagination, retry |
-| Client state (theme, watchlist) | `context/*` + `useLocalStorage` | Context removes prop drilling; persisted locally |
-| Search + filters | URL via `hooks/useSearchFilters.js` | shareable links, working back button |
-| API access | `api/tmdb.js` | one `request()` with typed errors (`ApiError.status`) |
-| Async UI states | `components/MovieResults.jsx` | loading, error, stale-cache banner, empty, load more |
-| Responsive filters | `FilterPanel` in sidebar (desktop) or `Sheet` (mobile) | one component, two presentations |
-| Theming | CSS variables in `index.css` + `.dark` class | the whole UI re-themes by swapping ~8 variables |
+| Concern                         | Where                                                  | Why                                                   |
+| ------------------------------- | ------------------------------------------------------ | ----------------------------------------------------- |
+| Server state (movies, genres)   | `hooks/useMovies.js` + TanStack Query                  | caching, dedup, cancellation, pagination, retry       |
+| Client state (theme, watchlist) | `context/*` + `useLocalStorage`                        | Context removes prop drilling; persisted locally      |
+| Search + filters                | URL via `hooks/useSearchFilters.js`                    | shareable links, working back button                  |
+| API access                      | `api/tmdb.js`                                          | one `request()` with typed errors (`ApiError.status`) |
+| Async UI states                 | `components/MovieResults.jsx`                          | loading, error, stale-cache banner, empty, load more  |
+| Responsive filters              | `FilterPanel` in sidebar (desktop) or `Sheet` (mobile) | one component, two presentations                      |
+| Theming                         | CSS variables in `index.css` + `.dark` class           | the whole UI re-themes by swapping ~8 variables       |
 
 ## Decisions worth explaining in an interview
 
