@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/* Theme = swapping CSS variables. `dark:` variants are rarely needed. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #eceaf3; --ink: #1b1730; --card: #ffffff; --line: #cfcbe0;
+  --dim: #5a5575; --skel: #dad6e9; --hero: #1b1730; --acc: #3d35e8;
+}
+.dark {
+  color-scheme: dark;
+  --bg: #12101c; --ink: #f1effa; --card: #1c1830; --line: #3a3556;
+  --dim: #a9a4c4; --skel: #2a2542; --hero: #241f3d; --acc: #9b96ff;
+}
+
+@theme inline {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-dim: var(--dim);
+  --color-skel: var(--skel);
+  --color-hero: var(--hero);
+  --color-acc: var(--acc);
+  --color-brand: #3d35e8;
+}
+
+@layer base {
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  :focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+  button:not(:disabled), [role="button"] { cursor: pointer; }
+}
+
+@layer components {
+  .btn { @apply inline-flex h-[46px] items-center justify-center rounded-full border-[1.5px] border-brand bg-brand px-6 text-[15px] font-bold text-white transition hover:brightness-110 disabled:opacity-50; }
+  .btn-sm { @apply h-11 px-[18px]; }
+  .btn-ghost { @apply border-ink bg-transparent text-ink; }
+  .btn-light { @apply border-white bg-white text-[#1b1730]; }
+  .btn-outline-light { @apply border-white bg-transparent text-white; }
+  .chip { @apply inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-full border-[1.5px] border-line bg-card px-[18px] text-sm font-medium text-ink; }
+  .chip[aria-pressed="true"] { @apply border-ink bg-ink text-bg; }
+  .field { @apply h-11 w-full rounded-[10px] border border-line bg-card px-3 text-ink disabled:opacity-50; }
+  .eyebrow { @apply text-[13px] font-bold uppercase tracking-[0.12em]; }
+}
