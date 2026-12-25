@@ -15,7 +15,7 @@ const snapshot = (m) => ({
 });
 
 export function WatchlistProvider({ children }) {
-  const [items, setItems] = useLocalStorage("moviemore-watchlist", []);
+  const [items, setItems] = useLocalStorage("moviemoree-watchlist", []);
 
   const toggle = useCallback(
     (movie) =>

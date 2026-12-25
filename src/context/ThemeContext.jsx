@@ -14,7 +14,7 @@ const systemTheme = () =>
     : "light";
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useLocalStorage("moviemore-theme", systemTheme());
+  const [theme, setTheme] = useLocalStorage("moviemoree-theme", systemTheme());
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");

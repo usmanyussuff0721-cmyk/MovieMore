@@ -1,4 +1,4 @@
-# MovieMore
+# MovieMoree
 
 Movie discovery app: browse trending titles, search and filter, view details, and keep a watchlist.
 React 18 · Vite · React Router · TanStack Query · Context API · Tailwind CSS v4 · plain JavaScript.

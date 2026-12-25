@@ -14,7 +14,7 @@ export default function Navbar() {
         to="/"
         className="font-display text-[26px] font-extrabold tracking-tighter"
       >
-        MovieMore
+        MovieMoree
       </Link>
       <SearchBar className="order-last w-full md:order-none md:max-w-[480px] md:flex-1" />
       <div className="ml-auto flex items-center gap-7">
